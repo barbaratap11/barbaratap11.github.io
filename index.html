@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bárbara Tapia · QA Automation</title>
+<meta name="claude:search" content="Portafolio profesional de una QA Automation especializada en Salesforce, con estética de escritorio retro en rosa y lila pastel. Se navega haciendo clic en objetos ilustrados del escritorio o con el menú: habilidades, certificaciones, proyectos con IA, plan de desarrollo, reflexión y anexos. Similar a un sitio personal o porfolio web.">
+<meta name="description" content="Portafolio de Bárbara Tapia, QA Automation y estudiante de Ingeniería en Informática mención Analítica Avanzada.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=VT323&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3b2a4a;
+    --ink-soft:#6b5a7a;
+    --pink:#ffc8dd;
+    --pink-d:#f497b8;
+    --lilac:#e4d6fa;
+    --lilac-d:#a98ee0;
+    --cream:#fffaf3;
+    --mint:#bdf0d8;
+    --bg:#fdf6ff;
+    --shadow:6px 6px 0 var(--ink);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.6;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(169,142,224,.22) 1.5px, transparent 0);
+    background-size:26px 26px;
+  }
+  a{color:inherit}
+  h1,h2,h3{font-family:'Fredoka',sans-serif;line-height:1.2}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ---------- barra de menú ---------- */
+  .menubar{
+    position:sticky;top:0;z-index:50;background:var(--cream);
+    border-bottom:3px solid var(--ink);
+  }
+  .menubar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap}
+  .brand{font-family:'VT323',monospace;font-size:1.6rem;text-decoration:none;display:flex;align-items:center;gap:6px}
+  .menubar nav{display:flex;gap:4px;flex-wrap:wrap}
+  .menubar nav a{
+    text-decoration:none;font-weight:700;font-size:.95rem;padding:6px 12px;border-radius:999px;
+    border:2px solid transparent;transition:.2s;
+  }
+  .menubar nav a:hover,.menubar nav a:focus-visible{background:var(--pink);border-color:var(--ink);outline:none}
+
+  /* ---------- ventanas retro ---------- */
+  .win{
+    background:var(--cream);border:3px solid var(--ink);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .win-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:6px 12px;border-bottom:3px solid var(--ink);
+    background:linear-gradient(90deg,var(--pink),var(--lilac));
+    font-family:'VT323',monospace;font-size:1.35rem;letter-spacing:.5px;
+  }
+  .win-btns{display:flex;gap:6px}
+  .win-btns span{
+    width:18px;height:18px;border:2px solid var(--ink);border-radius:5px;background:var(--cream);
+    display:grid;place-items:center;font-size:12px;line-height:1;font-family:'Nunito',sans-serif;font-weight:700;
+  }
+  .win-body{padding:24px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:48px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+  .hello{font-family:'VT323',monospace;font-size:1.4rem;color:var(--ink-soft)}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.3rem);margin:4px 0 10px}
+  .hero h1 .hl{background:linear-gradient(transparent 60%,var(--pink) 60%);padding:0 4px}
+  .role{font-size:1.15rem;font-weight:700}
+  .study{color:var(--ink-soft);margin:6px 0 22px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+    padding:10px 20px;border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);
+    transition:transform .15s, box-shadow .15s;background:var(--pink);cursor:pointer;font-size:1rem;font-family:inherit;color:var(--ink)
+  }
+  .btn.alt{background:var(--cream)}
+  .btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);outline:none}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .status{
+    margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-family:'VT323',monospace;font-size:1.25rem;
+    background:var(--mint);border:2px solid var(--ink);border-radius:8px;padding:2px 12px;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:#3fbf7f;border:2px solid var(--ink);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.3}}
+
+  /* ---------- escena del escritorio ---------- */
+  .scene-win .win-body{padding:0;background:#f6efff}
+  .scene{display:block;width:100%;height:auto}
+  .obj{cursor:pointer;transition:transform .25s ease, filter .25s ease;transform-box:fill-box;transform-origin:center bottom}
+  .obj:hover,.obj:focus-visible{transform:translateY(-6px);filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px rgba(244,151,184,.9));outline:none}
+  .obj .tag{opacity:0;transition:opacity .2s}
+  .obj:hover .tag,.obj:focus-visible .tag{opacity:1}
+  .hint{font-family:'VT323',monospace;font-size:1.2rem;text-align:center;padding:8px;border-top:3px solid var(--ink);background:var(--cream)}
+  .tulip{transform-box:fill-box;transform-origin:center bottom;animation:sway 4s ease-in-out infinite}
+  .tulip.t2{animation-delay:-1.3s}.tulip.t3{animation-delay:-2.6s}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  .steam{animation:steam 3s ease-in-out infinite;opacity:0}
+  .steam.s2{animation-delay:1.5s}
+  @keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-12px)}}
+  .cloud{animation:drift 14s linear infinite}
+  @keyframes drift{0%{transform:translateX(-30px)}100%{transform:translateX(60px)}}
+  .tl{opacity:0;animation:typeLine 10s infinite}
+  .tl.l1{animation-delay:0s}.tl.l2{animation-delay:1.2s}.tl.l3{animation-delay:2.4s}.tl.l4{animation-delay:3.6s}.tl.l5{animation-delay:4.8s}
+  @keyframes typeLine{0%{opacity:0}3%{opacity:1}75%{opacity:1}80%,100%{opacity:0}}
+  .cursor{animation:blink 1s steps(1) infinite}
+  .sparkle{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .sparkle.k2{animation-delay:.8s}.sparkle.k3{animation-delay:1.6s}
+  @keyframes twinkle{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1);opacity:1}}
+
+  /* ---------- secciones ---------- */
+  section{padding:36px 0}
+  .sec-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:clamp(1.6rem,3vw,2rem)}
+  .sec-title .ico{
+    width:46px;height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--pink);
+    display:grid;place-items:center;font-size:1.4rem;box-shadow:3px 3px 0 var(--ink);flex-shrink:0
+  }
+  .two{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .lead{font-size:1.08rem}
+  .lead p+p{margin-top:12px}
+  .facts{list-style:none;display:grid;gap:12px}
+  .facts li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 14px}
+  .facts .em{font-size:1.3rem;line-height:1.3}
+  .facts small{display:block;color:var(--ink-soft)}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .skills h3{font-size:1.15rem;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+  .chips li{background:var(--lilac);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.92rem}
+  .skills .win:nth-child(2) .chips li{background:var(--pink)}
+  .skills .win:nth-child(3) .chips li{background:var(--mint)}
+
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .proj{display:flex;flex-direction:column}
+  .proj .win-body{display:flex;flex-direction:column;gap:10px;flex:1}
+  .proj .win-bar{font-size:1.15rem}
+  .proj .emoji{font-size:2rem}
+  .proj h3{font-size:1.2rem}
+  .proj p{color:var(--ink-soft);font-size:.97rem;flex-grow:1}
+  .badge{align-self:flex-start;font-family:'VT323',monospace;font-size:1.1rem;background:#fff3b8;border:2px solid var(--ink);border-radius:6px;padding:0 8px}
+  .progress{height:16px;border:2px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden}
+  .progress span{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--pink-d) 0 10px,var(--pink) 10px 20px);animation:load 2.5s ease-out both}
+  @keyframes load{from{width:0}}
+  .note{margin-top:18px;color:var(--ink-soft);font-style:italic}
+
+  .badges{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+  .badge-card{
+    background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink);
+    padding:16px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:182px;min-height:200px
+  }
+  .badge-link{font-weight:700;font-size:.92rem}
+  .logo{font-family:'Great Vibes',cursive;font-size:2rem;line-height:1;background:linear-gradient(90deg,#E88FB4,#B79BE6);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+  .logo .qa{font-size:1.2em}
+  .muted{color:var(--ink-soft)}
+  .cert-grid{display:grid;grid-template-columns:1fr;gap:22px}
+  .cert-grid .badges{margin-top:10px}
+  .cert-lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+  .xray-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:14px}
+  .xray-expert{display:flex;flex-direction:column;text-decoration:none;background:var(--mint);border:3px solid var(--ink);border-radius:12px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink)}
+  .xray-expert strong{font-family:'Fredoka',sans-serif;font-size:1.25rem}
+  .xray-expert small{color:var(--ink-soft)}
+  .xray-chips li{background:var(--mint)!important;padding:0!important}
+  .xray-chips a{display:block;padding:3px 12px;text-decoration:none}
+  .xray-chips a:hover{text-decoration:underline}
+  .certs{list-style:none;display:grid;gap:10px}
+  .certs li{border-bottom:2px dashed var(--lilac);padding-bottom:8px}
+  .certs li:last-child{border-bottom:0;padding-bottom:0}
+  .certs strong{display:block;font-size:.95rem;line-height:1.35}
+  .certs small{color:var(--ink-soft);font-size:.85rem}
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .proj .learn{flex-grow:0}
+  .next-proj .badge{justify-self:start}
+  .learn{background:var(--lilac);border-radius:10px;padding:8px 12px;color:var(--ink)!important;font-size:.93rem}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .tags li{font-family:'VT323',monospace;font-size:1.05rem;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0 8px}
+  .next-proj{margin-top:22px}
+  .next-proj .win-body{display:grid;gap:10px}
+  .diag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .diag h3,.ethics h3{font-size:1.15rem;margin-bottom:10px}
+  .dots{padding-left:20px;display:grid;gap:6px}
+  .dots li::marker{color:var(--pink-d)}
+  .two-col{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .roadmap-win,.ethics{margin-top:22px}
+  .roadmap{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;padding-top:8px}
+  .roadmap::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:4px;background:var(--lilac-d);border-radius:2px}
+  .roadmap li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+  .roadmap .when{position:relative;z-index:1;font-family:'VT323',monospace;font-size:1.2rem;background:var(--pink);border:3px solid var(--ink);border-radius:999px;padding:2px 12px;margin-bottom:6px}
+  .roadmap li:nth-child(even) .when{background:var(--lilac)}
+  .roadmap li.done .when{background:var(--mint)}
+  .roadmap strong{font-size:.98rem;line-height:1.3}
+  .roadmap small{color:var(--ink-soft);font-size:.86rem;line-height:1.35}
+  .habit{margin-top:18px;text-align:center}
+  .reflection{font-size:1.1rem;line-height:1.75}
+  .reflection p+p{margin-top:12px}
+  .annex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .annex-card{text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .annex-card:hover,.annex-card:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink);outline:none}
+  .annex-card .win-body{display:flex;flex-direction:column;gap:6px}
+  .annex-card h3{font-size:1.1rem}
+  .annex-card .emoji{font-size:1.8rem}
+  .annex-card p{color:var(--ink-soft);font-size:.93rem}
+  .ai-note{font-size:.9rem;margin-top:4px}
+  .pub{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+  .pub-avatar{width:150px;height:150px;border-radius:50%;border:3px solid var(--ink);background:var(--pink);overflow:hidden;box-shadow:var(--shadow)}
+  .pub-avatar img{width:100%;display:block;margin-top:6px}
+
+  .contact .win-body{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+  .contact-list{list-style:none;display:grid;gap:10px;margin-top:12px}
+  .contact-list a{font-weight:700}
+  .toast{font-family:'VT323',monospace;font-size:1.2rem;min-height:1.4em;margin-top:6px;color:#2f9e6b}
+
+  footer{padding:30px 0 40px;text-align:center;color:var(--ink-soft)}
+  footer .status{margin:0 0 10px}
+
+  .flash{animation:flash 1.2s ease}
+  @keyframes flash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 6px var(--pink-d),var(--shadow)}}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:860px){
+    .xray-head{grid-template-columns:1fr}
+    .cert-grid,.cert-lists,.diag,.two-col,.annex,.projects{grid-template-columns:1fr!important}
+    .roadmap{grid-template-columns:1fr;padding-left:10px}
+    .roadmap::before{display:none}
+    .roadmap li{align-items:flex-start;text-align:left;border-left:4px solid var(--lilac-d);padding-left:14px}
+    .hero-grid,.two,.contact .win-body{grid-template-columns:1fr}
+    .skills,.projects{grid-template-columns:1fr}
+    .pub{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .menubar{position:static}
+    .menubar nav a{padding:4px 8px;font-size:.88rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .tl{opacity:1}
+    .steam{opacity:.6}
+  }
+</style>
+</head>
+<body>
+
+<header class="menubar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="BárbaraQA, ir al inicio"><span class="logo">Bárbara<span class="qa">QA</span></span></a>
+    <nav aria-label="Secciones">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#plan">Plan</a>
+      <a href="#reflexion">Reflexión</a>
+      <a href="#anexos">Anexos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= INICIO ================= -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">&gt; hola_mundo.txt</p>
+      <h1>Hola, soy <span class="hl">Bárbara Tapia</span></h1>
+      <p class="role">QA Automation · Salesforce · Xray Expert 🧪</p>
+      <p class="study">Estudiante de Ingeniería en Informática, mención Analítica Avanzada.</p>
+      <div class="btns">
+        <a class="btn" href="#proyectos">✨ Ver proyectos</a>
+        <a class="btn alt" href="#contacto">💌 Contactarme</a>
+      </div>
+      <div class="status"><span class="dot"></span> Abierta a nuevas oportunidades</div>
+    </div>
+
+    <div class="win scene-win">
+      <div class="win-bar"><span>mi_escritorio.exe</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body">
+        <svg class="scene" viewBox="0 0 600 440" role="img" aria-labelledby="sceneTitle">
+          <title id="sceneTitle">Escritorio ilustrado: haz clic en los objetos para navegar por el portafolio</title>
+          <defs>
+            <style>.o{stroke:#3b2a4a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>
+          </defs>
+
+          <!-- pared y piso -->
+          <rect x="0" y="0" width="600" height="440" fill="#f6efff"/>
+          <g opacity=".5" fill="#e4d6fa">
+            <circle cx="40" cy="300" r="4"/><circle cx="560" cy="40" r="4"/><circle cx="300" cy="30" r="3"/><circle cx="250" cy="200" r="3"/>
+          </g>
+          <rect x="0" y="352" width="600" height="88" fill="#ffd9e8"/>
+          <line x1="0" y1="352" x2="600" y2="352" class="o"/>
+
+          <!-- ventana con cielo -->
+          <g>
+            <rect x="40" y="34" width="170" height="130" rx="10" fill="#cfe8ff" class="o"/>
+            <circle cx="170" cy="70" r="16" fill="#fff3b8" class="o"/>
+            <g class="cloud"><path d="M70 110 q0-16 18-16 q6-12 22-6 q16-2 16 14 q12 2 10 12 h-66 z" fill="#fff" class="o"/></g>
+            <line x1="125" y1="34" x2="125" y2="164" class="o"/>
+            <line x1="40" y1="99" x2="210" y2="99" class="o"/>
+            <rect x="30" y="160" width="190" height="12" rx="5" fill="#fffaf3" class="o"/>
+          </g>
+
+          <!-- brillos -->
+          <path class="sparkle" d="M265 60 l4 10 l10 4 l-10 4 l-4 10 l-4-10 l-10-4 l10-4z" fill="#f497b8"/>
+          <path class="sparkle k2" d="M560 200 l3 7 l7 3 l-7 3 l-3 7 l-3-7 l-7-3 l7-3z" fill="#a98ee0"/>
+          <path class="sparkle k3" d="M240 150 l3 7 l7 3 l-7 3 l-3 7 l-3-7 l-7-3 l7-3z" fill="#a98ee0"/>
+
+          <!-- tablero de corcho → habilidades -->
+          <a href="#habilidades" class="obj" aria-label="Tablero: ir a Habilidades">
+            <rect x="300" y="30" width="190" height="120" rx="10" fill="#f5d6b3" class="o"/>
+            <rect x="316" y="46" width="48" height="44" fill="#ffc8dd" class="o" transform="rotate(-6 340 68)"/>
+            <text x="327" y="76" font-family="VT323, monospace" font-size="22" fill="#3b2a4a" transform="rotate(-6 340 68)">QA</text>
+            <rect x="378" y="44" width="48" height="44" fill="#e4d6fa" class="o" transform="rotate(4 402 66)"/>
+            <text x="392" y="74" font-family="VT323, monospace" font-size="24" fill="#3b2a4a" transform="rotate(4 402 66)">✔</text>
+            <rect x="436" y="52" width="42" height="40" fill="#bdf0d8" class="o" transform="rotate(-3 457 72)"/>
+            <text x="440" y="78" font-family="VT323, monospace" font-size="18" fill="#3b2a4a" transform="rotate(-3 457 72)">bug?</text>
+            <rect x="318" y="100" width="154" height="34" fill="#fffaf3" class="o"/>
+            <text x="395" y="123" text-anchor="middle" font-family="VT323, monospace" font-size="18" fill="#3b2a4a">to-do: testear</text>
+            <circle cx="340" cy="48" r="4" fill="#f497b8" class="o"/>
+            <g class="tag"><rect x="345" y="4" width="100" height="24" rx="12" fill="#3b2a4a"/><text x="395" y="21" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#fff">Habilidades</text></g>
+          </a>
+
+          <!-- escritorio -->
+          <rect x="30" y="286" width="430" height="20" rx="6" fill="#e9b8cf" class="o"/>
+          <rect x="48" y="306" width="16" height="74" fill="#d9a3bd" class="o"/>
+          <rect x="426" y="306" width="16" height="74" fill="#d9a3bd" class="o"/>
+
+          <!-- monitor CRT → proyectos -->
+          <a href="#proyectos" class="obj" aria-label="Computador: ir a Proyectos">
+            <rect x="140" y="268" width="80" height="18" rx="4" fill="#fff4ea" class="o"/>
+            <rect x="166" y="254" width="28" height="16" fill="#fff4ea" class="o"/>
+            <rect x="96" y="150" width="168" height="108" rx="14" fill="#fff4ea" class="o"/>
+            <rect x="110" y="162" width="140" height="80" rx="8" fill="#3a2f55" class="o"/>
+            <g font-family="VT323, monospace" font-size="14">
+              <text class="tl l1" x="118" y="178" fill="#ffc8dd">&gt; npm test</text>
+              <text class="tl l2" x="118" y="193" fill="#bdf0d8">✔ login.spec</text>
+              <text class="tl l3" x="118" y="208" fill="#bdf0d8">✔ carrito.spec</text>
+              <text class="tl l4" x="118" y="223" fill="#bdf0d8">✔ pago.spec</text>
+              <text class="tl l5" x="118" y="237" fill="#e4d6fa">3 passed ✨</text>
+            </g>
+            <rect class="cursor" x="232" y="228" width="7" height="10" fill="#ffc8dd"/>
+            <circle cx="246" cy="250" r="3" fill="#f497b8"/>
+            <rect x="120" y="276" width="0" height="0"/>
+            <g class="tag"><rect x="130" y="122" width="100" height="24" rx="12" fill="#3b2a4a"/><text x="180" y="139" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#fff">Proyectos</text></g>
+          </a>
+
+          <!-- libros → sobre mí / formación -->
+          <a href="#sobre-mi" class="obj" aria-label="Libros: ir a Sobre mí">
+            <rect x="282" y="270" width="70" height="16" rx="3" fill="#e4d6fa" class="o"/>
+            <rect x="288" y="254" width="62" height="16" rx="3" fill="#ffc8dd" class="o"/>
+            <rect x="280" y="238" width="66" height="16" rx="3" fill="#bdf0d8" class="o"/>
+            <line x1="296" y1="242" x2="296" y2="250" class="o" stroke-width="2"/>
+            <line x1="304" y1="258" x2="304" y2="266" class="o" stroke-width="2"/>
+            <g class="tag"><rect x="266" y="208" width="96" height="24" rx="12" fill="#3b2a4a"/><text x="314" y="225" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#fff">Sobre mí</text></g>
+          </a>
+
+          <!-- taza → contacto -->
+          <a href="#contacto" class="obj" aria-label="Taza: ir a Contacto">
+            <path class="steam" d="M380 236 q-6-8 0-16 q6-8 0-16" fill="none" stroke="#a98ee0" stroke-width="3" stroke-linecap="round"/>
+            <path class="steam s2" d="M394 236 q-6-8 0-16 q6-8 0-16" fill="none" stroke="#a98ee0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M408 256 q16 0 16 12 q0 12 -16 12" fill="none" class="o" stroke-width="5"/>
+            <path d="M408 256 q16 0 16 12 q0 12 -16 12" fill="none" stroke="#f497b8" stroke-width="2"/>
+            <rect x="368" y="244" width="42" height="42" rx="8" fill="#ffc8dd" class="o"/>
+            <path d="M389 262 c-4-6 -12-2 -8 4 l8 7 l8-7 c4-6 -4-10 -8-4z" fill="#fffaf3" stroke="#3b2a4a" stroke-width="2"/>
+            <g class="tag"><rect x="344" y="190" width="90" height="24" rx="12" fill="#3b2a4a"/><text x="389" y="207" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#fff">Contacto</text></g>
+          </a>
+
+          <!-- florero con tulipanes → sobre mí -->
+          <a href="#sobre-mi" class="obj" aria-label="Florero con tulipanes: ir a Sobre mí">
+            <g class="tulip">
+              <path d="M58 248 q-4-40 -12-62" fill="none" stroke="#7cc794" stroke-width="5" stroke-linecap="round"/>
+              <path d="M34 188 q0-22 12-26 q12 4 12 26 q-12 8 -24 0z" fill="#ffc8dd" class="o"/>
+              <path d="M46 162 l-5 16 M46 162 l5 16" class="o" stroke-width="2"/>
+            </g>
+            <g class="tulip t2">
+              <path d="M72 248 q0-50 0-74" fill="none" stroke="#7cc794" stroke-width="5" stroke-linecap="round"/>
+              <path d="M60 176 q0-24 12-28 q12 4 12 28 q-12 8 -24 0z" fill="#d6c1f7" class="o"/>
+              <path d="M72 148 l-5 16 M72 148 l5 16" class="o" stroke-width="2"/>
+            </g>
+            <g class="tulip t3">
+              <path d="M86 248 q4-38 12-58" fill="none" stroke="#7cc794" stroke-width="5" stroke-linecap="round"/>
+              <path d="M86 192 q0-22 12-26 q12 4 12 26 q-12 8 -24 0z" fill="#f497b8" class="o"/>
+              <path d="M98 166 l-5 16 M98 166 l5 16" class="o" stroke-width="2"/>
+            </g>
+            <path d="M66 222 q-14 -6 -18 -20 q14 2 18 16z" fill="#9ad8ab" class="o" stroke-width="2"/>
+            <path d="M52 244 h40 q4 0 4 6 l-6 30 q-1 6 -8 6 h-20 q-7 0 -8-6 l-6-30 q0-6 4-6z" fill="#e4d6fa" class="o"/>
+            <path d="M60 262 h24" stroke="#f497b8" stroke-width="3" stroke-linecap="round"/>
+            <g class="tag"><rect x="22" y="118" width="100" height="24" rx="12" fill="#3b2a4a"/><text x="72" y="135" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#fff">Sobre mí 🌷</text></g>
+          </a>
+
+          <!-- avatar → publicaciones -->
+          <a href="#publicaciones" class="obj" aria-label="Avatar de Bárbara: ir a Publicaciones">
+            <ellipse cx="530" cy="404" rx="44" ry="8" fill="#f4a9c6" opacity=".7"/>
+            <image href="avatar.png" x="478" y="160" width="104" height="248"/>
+            <g class="tag"><rect x="476" y="128" width="110" height="24" rx="12" fill="#3b2a4a"/><text x="531" y="145" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#fff">Publicaciones</text></g>
+          </a>
+        </svg>
+        <p class="hint">✨ Haz clic en los objetos del escritorio para explorar ✨</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section id="sobre-mi">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">🌷</span>Sobre mí</h2>
+    <div class="win">
+      <div class="win-bar"><span>sobre_mi.txt</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body two">
+        <div class="lead">
+          <p>Soy <strong>Bárbara Tapia</strong>, QA Automation especializada en <strong>Salesforce</strong>, con más de 5 años de experiencia certificando software para los sectores energía, banca, seguros y retail. En web y en mobile valido tanto el front como el backend: pruebo apps Android con Android Studio y las automatizo con Appium, revisando también los logs, y verifico datos y servicios con pruebas de API y consultas SOQL.</p>
+          <p>Planifico y ejecuto planes de prueba en Jira, he liderado la implementación de Xray y Zephyr, y automatizo pruebas web con Selenium y Python.</p>
+          <p>Estudio <strong>Ingeniería en Informática con mención en Analítica Avanzada</strong>, lo que me permite unir la calidad de software con el análisis de datos para tomar mejores decisiones sobre un producto.</p>
+          <p>Con mi marca <strong>BárbaraQA</strong> creo guías, manuales y tutoriales para quienes se inician en QA. Me interesa especialmente la <strong>calidad de los sistemas que usan inteligencia artificial</strong> y su gobernanza.</p>
+        </div>
+        <ul class="facts">
+          <li><span class="em">🧪</span><div><strong>Rol actual</strong><small>QA Automation · desde 2021 en QA</small></div></li>
+          <li><span class="em">☁️</span><div><strong>Especialización</strong><small>Salesforce: pruebas web, API y consultas SOQL</small></div></li>
+          <li><span class="em">📱</span><div><strong>Web y mobile</strong><small>Front, backend y logs · Android Studio y Appium</small></div></li>
+          <li><span class="em">⚡</span><div><strong>Xray Expert</strong><small>Xray Partner Certification</small></div></li>
+          <li><span class="em">🎓</span><div><strong>Ingeniería en Informática</strong><small>Mención Analítica Avanzada · En curso</small></div></li>
+          <li><span class="em">🎯</span><div><strong>Intereses profesionales</strong><small>Automatización de pruebas, QA de sistemas con IA, analítica de calidad</small></div></li>
+          <li><span class="em">💜</span><div><strong>Me encanta</strong><small>Los dibujos animados de los 90 y los colores pastel</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HABILIDADES ================= -->
+<section id="habilidades">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">🛠️</span>Habilidades</h2>
+    <div class="skills">
+      <div class="win">
+        <div class="win-bar"><span>tecnicas.exe</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <h3>Técnicas</h3>
+          <ul class="chips">
+            <li>Diseño de casos de prueba</li><li>Pruebas funcionales y de regresión</li><li>Automatización web con Playwright y Selenium (Python)</li><li>Pruebas mobile con Android Studio</li><li>Automatización mobile con Appium</li><li>Validación de front, backend y logs</li><li>Salesforce</li><li>Consultas SOQL</li><li>Pruebas de API con Postman</li><li>TDD y pruebas unitarias</li><li>Jira, Xray y Zephyr</li><li>Python</li><li>JavaScript</li><li>CI/CD con GitLab</li>
+          </ul>
+        </div>
+      </div>
+      <div class="win">
+        <div class="win-bar"><span>ia_digital.exe</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <h3>Digitales e IA</h3>
+          <ul class="chips">
+            <li>Prompt engineering</li><li>ChatGPT</li><li>Gemini</li><li>Copilot M365</li><li>Claude</li><li>Agentes de IA con n8n</li><li>Google Sheets y Gemini</li><li>Reclaim.ai</li><li>Gobernanza de IA (ISO/IEC 42001)</li><li>Excel y Copilot</li><li>GitHub</li>
+          </ul>
+        </div>
+      </div>
+      <div class="win">
+        <div class="win-bar"><span>blandas.exe</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <h3>Blandas</h3>
+          <ul class="chips">
+            <li>Comunicación oral y escrita</li><li>Capacitación de equipos</li><li>Pensamiento crítico</li><li>Liderazgo</li><li>Trabajo en equipo</li><li>Aprendizaje continuo</li><li>Metodología Scrum</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICACIONES ================= -->
+<!-- Para agregar una insignia de Credly: copia un bloque <div class="badge-card">…</div> y cambia el id en data-share-badge-id y en el enlace -->
+<section id="certificaciones">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">🏅</span>Certificaciones</h2>
+    <div class="cert-grid">
+      <div class="win">
+        <div class="win-bar"><span>insignias.exe</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <p class="muted">Insignia verificada en Credly.</p>
+          <div class="badges">
+            <div class="badge-card">
+              <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="85bea777-befa-4dc2-a072-32f5a0cd2d8e" data-share-badge-host="https://www.credly.com"></div>
+              <a class="badge-link" href="https://www.credly.com/badges/85bea777-befa-4dc2-a072-32f5a0cd2d8e/public_url" target="_blank" rel="noopener">Verificar en Credly ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="win xray-win">
+        <div class="win-bar"><span>xray_academy.log</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <div class="xray-head">
+            <a class="xray-expert" href="anexos/Certificado_Xray_Expert.pdf" target="_blank" rel="noopener"><strong>⚡ Xray Expert</strong><small>Xray Partner Certification · 2026</small></a>
+            <p class="muted">Además completé 9 cursos de Xray Academy (certificación Xray User), en sus versiones Cloud y Server/DC. Haz clic en cada uno para ver su certificado.</p>
+          </div>
+          <ul class="chips xray-chips">
+              <li><a href="anexos/xray/Xray_Essentials_Server_DC.pdf" target="_blank" rel="noopener">Xray Essentials for Server/DC</a></li>
+              <li><a href="anexos/xray/Xray_Enterprise_Essentials_Cloud.pdf" target="_blank" rel="noopener">Xray Enterprise Essentials for Cloud</a></li>
+              <li><a href="anexos/xray/Xray_Setup_Cloud.pdf" target="_blank" rel="noopener">Xray Setup for Cloud</a></li>
+              <li><a href="anexos/xray/Xray_Reporting_Cloud.pdf" target="_blank" rel="noopener">Xray Reporting for Cloud</a></li>
+              <li><a href="anexos/xray/Xray_Reporting_Server_DC.pdf" target="_blank" rel="noopener">Xray Reporting for Server/DC</a></li>
+              <li><a href="anexos/xray/Document_Generator_Xray_Cloud.pdf" target="_blank" rel="noopener">Document Generator for Xray Cloud</a></li>
+              <li><a href="anexos/xray/Space_Creation_Xray_Cloud.pdf" target="_blank" rel="noopener">Space Creation with Xray for Cloud</a></li>
+              <li><a href="anexos/xray/Understanding_Coverage.pdf" target="_blank" rel="noopener">Understanding Coverage</a></li>
+              <li><a href="anexos/xray/Xray_Governance_Maintenance.pdf" target="_blank" rel="noopener">Xray Governance &amp; Maintenance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cert-lists">
+        <div class="win">
+          <div class="win-bar"><span>qa_y_desarrollo.log</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+          <div class="win-body">
+            <ul class="certs">
+              <li><strong>Máster en Automatización de Pruebas con Selenium y Python</strong><small>Centyc · 2026-09</small></li>
+              <li><strong>API Beginner</strong><small>Postman · 2026-04</small></li>
+              <li><strong>Desarrollo web: control de calidad automatizado</strong><small>LinkedIn Learning · 2026-04</small></li>
+              <li><strong>Fundamentos de la gestión de calidad</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>JavaScript: TDD y pruebas unitarias avanzado</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>DevOps Foundations: Continuous Delivery/Continuous Integration</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Gestión de proyectos con Jira</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Python</strong><small>Santander Open Academy · 2025-11</small></li>
+            </ul>
+          </div>
+        </div>
+        <div class="win">
+          <div class="win-bar"><span>inteligencia_artificial.log</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+          <div class="win-body">
+            <ul class="certs">
+              <li><strong>AI Governance: sistema de gestión de IA (SGIA)</strong><small>Certiprof · 2026-11</small></li>
+              <li><strong>Domina la IA con Gemini</strong><small>Santander Open Academy · 2026-11</small></li>
+              <li><strong>Prompting responsable: maximiza la IA en tu negocio</strong><small>Santander Open Academy · 2026</small></li>
+              <li><strong>Creación de agentes de IA con n8n</strong><small>LinkedIn Learning · 2026-08</small></li>
+              <li><strong>Mejora tu productividad con ChatGPT</strong><small>LinkedIn Learning · 2026-04</small></li>
+              <li><strong>Prompt Engineering: aprende a hablar con una IA generativa</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Fundamentos de la inteligencia artificial generativa</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Aprovechar la IA generativa para la gestión de proyectos</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Copilot para Microsoft 365: el arte de escribir prompts</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Excel y Copilot: análisis de datos asistido por IA</strong><small>LinkedIn Learning · 2026</small></li>
+              <li><strong>Copilot en PowerPoint: presentaciones con IA</strong><small>LinkedIn Learning · 2026</small></li>
+              <li><strong>Trucos de productividad con IA para reimaginar tu jornada y tu carrera</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Integra la IA generativa en el proceso creativo</strong><small>LinkedIn Learning · 2026-02</small></li>
+              <li><strong>Fundamentos de ChatGPT</strong><small>Santander Open Academy · 2025-11</small></li>
+            </ul>
+          </div>
+        </div>
+        <div class="win">
+          <div class="win-bar"><span>gestion_y_liderazgo.log</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+          <div class="win-body">
+            <ul class="certs">
+              <li><strong>Lifelong Learning</strong><small>CertiProf · 2026</small></li>
+              <li><strong>Liderazgo en el entorno digital</strong><small>Santander Open Academy · 2026-11</small></li>
+              <li><strong>Liderazgo</strong><small>Santander Open Academy · 2025-11</small></li>
+              <li><strong>Gestión de proyectos y fundamentos de metodología Agile</strong><small>Santander Open Academy · 2025-11</small></li>
+              <li><strong>Escritura efectiva y persuasiva</strong><small>Santander Open Academy · 2024-10</small></li>
+              <li><strong>Scrum Foundation Professional Certificate</strong><small>Certiprof · 2023-04</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section id="proyectos">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">💻</span>Proyectos y experiencias con IA</h2>
+    <div class="projects">
+      <article class="win proj">
+        <div class="win-bar"><span>proyecto_01</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <span class="emoji" aria-hidden="true">🤖</span>
+          <h3>EntreVista: bot de empleabilidad</h3>
+          <p>Coach de entrevistas laborales creado como proyecto personalizado en Claude. Analiza el aviso de empleo, simula 6 preguntas una a la vez y entrega puntaje y retroalimentación con el método STAR. Lo probé en tres versiones del prompt y corregí cada falla que encontré.</p>
+          <p class="learn"><strong>Qué aprendí:</strong> la calidad del bot depende del diseño del prompt y de probarlo; automatizar también es observar dónde falla y corregir.</p>
+          <ul class="tags"><li>IA conversacional</li><li>Prompt engineering</li><li>Módulo 2</li></ul>
+        </div>
+      </article>
+      <article class="win proj">
+        <div class="win-bar"><span>proyecto_02</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <span class="emoji" aria-hidden="true">📚</span>
+          <h3>Contenido educativo BárbaraQA</h3>
+          <p>Manual de iniciación en QA manual, guía de Xray (Test Plan, Test Set, Test y Bug) y guion de un tutorial de Jira + Xray para YouTube. Usé IA para estructurar y redactar, y revisé cada contenido con mi experiencia como QA.</p>
+          <p class="learn"><strong>Qué aprendí:</strong> la IA acelera el borrador, pero la precisión técnica y el criterio los pongo yo.</p>
+          <ul class="tags"><li>Jira</li><li>Xray</li><li>IA generativa</li></ul>
+        </div>
+      </article>
+      <article class="win proj">
+        <div class="win-bar"><span>proyecto_03</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <span class="emoji" aria-hidden="true">🗂️</span>
+          <h3>Estudio asistido por IA</h3>
+          <p>Resúmenes de los módulos del curso y de la norma ISO/IEC 42001, tarjetas de estudio imprimibles y quizzes para practicar. La IA organiza el material; yo valido el contenido contra las fuentes originales.</p>
+          <p class="learn"><strong>Qué aprendí:</strong> pedir con claridad, contexto y rol cambia por completo la calidad del resultado.</p>
+          <ul class="tags"><li>Aprendizaje continuo</li><li>Prompts</li><li>ISO/IEC 42001</li></ul>
+        </div>
+      </article>
+      <article class="win proj">
+        <div class="win-bar"><span>proyecto_04</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <span class="emoji" aria-hidden="true">🌐</span>
+          <h3>Este portafolio web</h3>
+          <p>Sitio en HTML, CSS y JavaScript publicado en GitHub Pages, diseñado con apoyo de IA a partir de mis ideas: escritorio retro interactivo, mi paleta pastel y mi avatar.</p>
+          <p class="learn"><strong>Qué aprendí:</strong> mostrar cómo aprendo es tan importante como mostrar lo que sé.</p>
+          <ul class="tags"><li>HTML y CSS</li><li>GitHub Pages</li><li>Marca personal</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="win next-proj">
+      <div class="win-bar"><span>proximamente.exe</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+      <div class="win-body">
+        <span class="badge">EN CONSTRUCCIÓN</span>
+        <p><strong>Framework de automatización web con Selenium y Python, integrado a Xray:</strong> pruebas end-to-end que reportan sus resultados en Xray, más una colección de pruebas de API ejecutada en un pipeline de integración continua.</p>
+        <div class="progress" aria-hidden="true"><span style="width:25%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAN DE DESARROLLO ================= -->
+<section id="plan">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">🗺️</span>Plan de desarrollo profesional</h2>
+    <div class="diag">
+      <div class="win">
+        <div class="win-bar"><span>1_hoy.txt</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <h3>¿Qué sé hacer hoy?</h3>
+          <ul class="dots">
+            <li>Más de 5 años en QA: planes de prueba en Jira, Xray y Zephyr</li>
+            <li>Pruebas web y mobile de front, backend y logs (Selenium, Appium, SOQL)</li>
+            <li>Especialización en Salesforce</li>
+            <li>Uso diario de IA generativa con buenos prompts</li>
+            <li>Comunicación escrita: guías y tutoriales</li>
+          </ul>
+        </div>
+      </div>
+      <div class="win">
+        <div class="win-bar"><span>2_manana.txt</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <h3>¿Qué voy a necesitar?</h3>
+          <ul class="dots">
+            <li>IA aplicada al diseño de pruebas y al análisis de fallas</li>
+            <li>Probar y supervisar sistemas que usan IA</li>
+            <li>Gobernanza y ética de la IA</li>
+            <li>Analítica de datos aplicada a la calidad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="win">
+        <div class="win-bar"><span>3_como.txt</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-body">
+          <h3>¿Cómo me voy a preparar?</h3>
+          <ul class="dots">
+            <li><strong>Upskilling:</strong> profundizar en automatización, API y pipelines</li>
+            <li><strong>Reskilling:</strong> sumar QA de IA y analítica de calidad</li>
+            <li>Proyectos propios publicados en GitHub</li>
+            <li>Compartir lo que aprendo como BárbaraQA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="win roadmap-win">
+      <div class="win-bar"><span>hoja_de_ruta.exe</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body">
+        <ol class="roadmap">
+          <li class="done"><span class="when">Dic 2026 ✔</span><strong>Xray Expert, logrado</strong><small>Y portafolio completo, con todos mis anexos</small></li>
+          <li><span class="when">Ene 2027</span><strong>Primer proyecto de automatización</strong><small>Selenium y Python integrado a Xray, publicado en GitHub</small></li>
+          <li><span class="when">Feb 2027</span><strong>Pruebas de API en un pipeline</strong><small>Colección automatizada con integración continua</small></li>
+          <li><span class="when">Mar 2027</span><strong>Dashboard de calidad</strong><small>Métricas de pruebas y bugs con analítica</small></li>
+          <li><span class="when">2027</span><strong>QA de sistemas con IA</strong><small>Gobernanza (ISO/IEC 42001) y postulación a roles de QA de IA</small></li>
+        </ol>
+        <p class="habit"><strong>Hábitos constantes:</strong> una publicación semanal en LinkedIn, un tutorial al mes en YouTube y una revisión mensual de este portafolio.</p>
+      </div>
+    </div>
+
+    <div class="win ethics">
+      <div class="win-bar"><span>uso_etico_ia.txt</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+      <div class="win-body">
+        <h3>Mi compromiso con el uso ético de la IA</h3>
+        <ul class="dots two-col">
+          <li>Reviso siempre lo que genera la IA antes de usarlo.</li>
+          <li>Indico cuándo un contenido fue elaborado con apoyo de IA.</li>
+          <li>No ingreso datos personales, de clientes ni de empresas en herramientas públicas.</li>
+          <li>Uso datos ficticios en mis guías y tutoriales públicos.</li>
+          <li>La responsabilidad del resultado final siempre es mía.</li>
+          <li>Decido qué tareas delego a la IA y cuáles hago yo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLEXIÓN ================= -->
+<section id="reflexion">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">💭</span>Reflexión final</h2>
+    <div class="win">
+      <div class="win-bar"><span>reflexion.txt</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body reflection">
+        <p>Este curso cambió mi forma de ver la inteligencia artificial: pasé de usarla como un buscador rápido a tratarla como una compañera de trabajo que necesita instrucciones claras, contexto y revisión. Como QA, entendí que mi rol evoluciona: además de probar software, debo aprender a probar y supervisar sistemas que usan IA, con pensamiento crítico y criterio ético, y mostrar cómo aprendo, no solo lo que sé.</p>
+        <p>En los próximos tres meses publicaré en GitHub un proyecto de automatización con Selenium y Python integrado a Xray y otro de pruebas de API en un pipeline de integración continua, y compartiré cada semana en LinkedIn lo que aprendo como BárbaraQA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANEXOS ================= -->
+<!-- Sube tus archivos a una carpeta "anexos" del repositorio con estos nombres -->
+<section id="anexos">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">📎</span>Anexos</h2>
+    <p class="muted" style="margin-bottom:16px">Actividades trabajadas en los módulos del curso «Actualización profesional en IA».</p>
+    <div class="annex">
+      <a class="win annex-card" href="anexos/CV_BarbaraTapia.pdf" target="_blank" rel="noopener">
+        <div class="win-bar"><span>cv.pdf</span><span class="win-btns" aria-hidden="true"><span>↗</span></span></div>
+        <div class="win-body"><span class="emoji" aria-hidden="true">📄</span><h3>CV actualizado</h3><p>Versión pública optimizada para ATS.</p></div>
+      </a>
+      <a class="win annex-card" href="anexos/Bot_EntreVista.pdf" target="_blank" rel="noopener">
+        <div class="win-bar"><span>bot.pdf</span><span class="win-btns" aria-hidden="true"><span>↗</span></span></div>
+        <div class="win-body"><span class="emoji" aria-hidden="true">🤖</span><h3>Bot de empleabilidad</h3><p>EntreVista: objetivo, flujo, prompts, pruebas y capturas.</p></div>
+      </a>
+      <a class="win annex-card" href="anexos/Modulo3_Correo_y_Mapa_IA.pdf" target="_blank" rel="noopener">
+        <div class="win-bar"><span>correo.pdf</span><span class="win-btns" aria-hidden="true"><span>↗</span></span></div>
+        <div class="win-body"><span class="emoji" aria-hidden="true">💌</span><h3>Correo profesional</h3><p>Postulación a QA Automatización en Getronics: prompt, captura del borrador de la IA y mi versión corregida.</p></div>
+      </a>
+      <a class="win annex-card" href="anexos/Modulo3_Correo_y_Mapa_IA.pdf#page=4" target="_blank" rel="noopener">
+        <div class="win-bar"><span>mapa_ia.pdf</span><span class="win-btns" aria-hidden="true"><span>↗</span></span></div>
+        <div class="win-body"><span class="emoji" aria-hidden="true">🧭</span><h3>Mapa de herramientas IA</h3><p>Cinco tareas de QA, estudio y búsqueda laboral que optimizo con IA.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICACIONES ================= -->
+<section id="publicaciones">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">📝</span>Publicaciones</h2>
+    <div class="win">
+      <div class="win-bar"><span>publicaciones.log</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body pub">
+        <div class="pub-avatar"><img src="avatar.png" alt="Avatar ilustrado de Bárbara Tapia"></div>
+        <div class="lead">
+          <p>En LinkedIn comparto publicaciones sobre <strong>QA y testing</strong> junto a mi avatar: buenas prácticas, aprendizajes del día a día y recursos para quienes están empezando en calidad de software.</p>
+          <div class="btns" style="margin-top:16px">
+            <a class="btn" href="https://www.linkedin.com/in/barbaratapiazavala" target="_blank" rel="noopener">Ver mis publicaciones en LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="ico" aria-hidden="true">💌</span>Contacto</h2>
+    <div class="win">
+      <div class="win-bar"><span>contacto.exe</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body">
+        <div>
+          <p class="lead">¿Tienes una oportunidad, un proyecto o quieres hablar de QA? ¡Escríbeme!</p>
+          <ul class="contact-list">
+            <li>📧 <a href="mailto:barbaratap11@gmail.com">barbaratap11@gmail.com</a></li>
+            <li>💼 <a href="https://www.linkedin.com/in/barbaratapiazavala" target="_blank" rel="noopener">linkedin.com/in/barbaratapiazavala</a></li>
+            <li>🐙 <a href="https://github.com/barbaratap11" target="_blank" rel="noopener">github.com/barbaratap11</a></li>
+          </ul>
+        </div>
+        <div>
+          <button class="btn" id="copyMail" type="button">📋 Copiar correo</button>
+          <p class="toast" id="toast" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="status"><span class="dot"></span> Todas las pruebas pasaron ✔</div>
+  <p>Hecho con 🌷 y muchos casos de prueba · © <span id="year">2026</span> Bárbara Tapia · BárbaraQA</p>
+  <p class="ai-note">Portafolio elaborado con apoyo de IA (Claude) y revisado por mí.</p>
+</footer>
+
+<!-- Script oficial de Credly para mostrar las insignias -->
+<script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
+<script>
+  // Año automático
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Copiar correo
+  document.getElementById('copyMail').addEventListener('click', async () => {
+    const toast = document.getElementById('toast');
+    try {
+      await navigator.clipboard.writeText('barbaratap11@gmail.com');
+      toast.textContent = '✔ ¡Correo copiado!';
+    } catch (e) {
+      toast.textContent = 'barbaratap11@gmail.com';
+    }
+    setTimeout(() => toast.textContent = '', 2500);
+  });
+
+  // Resaltar la ventana de la sección al llegar desde un objeto del escritorio
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const sec = document.querySelector(a.getAttribute('href'));
+      const win = sec && sec.querySelector('.win');
+      if (!win) return;
+      setTimeout(() => {
+        win.classList.remove('flash'); void win.offsetWidth; win.classList.add('flash');
+      }, 450);
+    });
+  });
+</script>
+</body>
+</html>
