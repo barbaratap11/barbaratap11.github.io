@@ -179,6 +179,22 @@
   .projects{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .proj .learn{flex-grow:0}
   .next-proj .badge{justify-self:start}
+  .qamino{margin-bottom:22px}
+  .qamino .win-bar{background:linear-gradient(90deg,var(--pink),var(--lilac),var(--pink))}
+  .qamino .win-body{display:grid;gap:18px}
+  .qa-head{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}
+  .qa-head h3{font-size:clamp(1.4rem,2.6vw,1.8rem);margin:8px 0 8px}
+  .qa-head p{color:var(--ink)}
+  .badge.star{background:var(--pink)}
+  .qa-btn{white-space:nowrap}
+  .qa-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:none}
+  .qa-flow li{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;position:relative}
+  .qa-flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--lilac-d);z-index:1}
+  .qa-flow span{width:30px;height:30px;border-radius:50%;background:var(--lilac);border:2px solid var(--ink);display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;margin-bottom:4px}
+  .qa-flow li:nth-child(even) span{background:var(--pink)}
+  .qa-flow small{color:var(--ink-soft);font-size:.88rem;line-height:1.35}
+  .qa-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .qa-cols h4{font-family:'Fredoka',sans-serif;font-size:1.05rem;margin-bottom:6px}
   .learn{background:var(--lilac);border-radius:10px;padding:8px 12px;color:var(--ink)!important;font-size:.93rem}
   .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
   .tags li{font-family:'VT323',monospace;font-size:1.05rem;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0 8px}
@@ -228,6 +244,8 @@
 
   @media (max-width:860px){
     .xray-head{grid-template-columns:1fr}
+    .qa-head,.qa-cols,.qa-flow{grid-template-columns:1fr}
+    .qa-flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%)}
     .cert-grid,.cert-lists,.diag,.two-col,.annex,.projects{grid-template-columns:1fr!important}
     .roadmap{grid-template-columns:1fr;padding-left:10px}
     .roadmap::before{display:none}
@@ -424,6 +442,7 @@
           <li><span class="em">🧪</span><div><strong>Rol actual</strong><small>QA Automation · desde 2021 en QA</small></div></li>
           <li><span class="em">☁️</span><div><strong>Especialización</strong><small>Salesforce: pruebas web, API y consultas SOQL</small></div></li>
           <li><span class="em">📱</span><div><strong>Web y mobile</strong><small>Front, backend y logs · Android Studio y Appium</small></div></li>
+          <li><span class="em">🌷</span><div><strong>Creadora de QAmino</strong><small>App que lleva los casos de prueba de la HU a Xray</small></div></li>
           <li><span class="em">⚡</span><div><strong>Xray Expert</strong><small>Xray Partner Certification</small></div></li>
           <li><span class="em">🎓</span><div><strong>Ingeniería en Informática</strong><small>Mención Analítica Avanzada · En curso</small></div></li>
           <li><span class="em">🎯</span><div><strong>Intereses profesionales</strong><small>Automatización de pruebas, QA de sistemas con IA, analítica de calidad</small></div></li>
@@ -444,7 +463,7 @@
         <div class="win-body">
           <h3>Técnicas</h3>
           <ul class="chips">
-            <li>Diseño de casos de prueba</li><li>Pruebas funcionales y de regresión</li><li>Automatización web con Playwright y Selenium (Python)</li><li>Pruebas mobile con Android Studio</li><li>Automatización mobile con Appium</li><li>Validación de front, backend y logs</li><li>Salesforce</li><li>Consultas SOQL</li><li>Pruebas de API con Postman</li><li>TDD y pruebas unitarias</li><li>Jira, Xray y Zephyr</li><li>Python</li><li>JavaScript</li><li>CI/CD con GitLab</li>
+            <li>Diseño de casos de prueba</li><li>Pruebas funcionales y de regresión</li><li>Automatización web con Playwright y Selenium (Python)</li><li>Pruebas mobile con Android Studio</li><li>Automatización mobile con Appium</li><li>Validación de front, backend y logs</li><li>Salesforce</li><li>Consultas SOQL</li><li>Pruebas de API con Postman</li><li>TDD y pruebas unitarias</li><li>Jira, Xray y Zephyr</li><li>Python (Flask, pytest)</li><li>API GraphQL de Xray Cloud</li><li>JavaScript</li><li>CI/CD con GitLab</li>
           </ul>
         </div>
       </div>
@@ -567,9 +586,53 @@
 <section id="proyectos">
   <div class="wrap">
     <h2 class="sec-title"><span class="ico" aria-hidden="true">💻</span>Proyectos y experiencias con IA</h2>
+    <article class="win qamino">
+      <div class="win-bar"><span>qamino.app · v1.1.0</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+      <div class="win-body">
+        <div class="qa-head">
+          <div>
+            <span class="badge star">PROYECTO DESTACADO</span>
+            <h3>🌷 QAmino: tu camino de la HU a Xray</h3>
+            <p>App de escritorio para macOS, Windows y Linux que creé para equipos de QA que trabajan con Jira y Xray Cloud. Diseñar los casos de cada historia de usuario, pasarlos a Xray y asociarlos uno a uno a Sets, Plans y Executions es lento y repetitivo: QAmino se encarga de la parte mecánica, y <strong>las decisiones siguen en manos de la QA</strong>.</p>
+          </div>
+          <a class="btn qa-btn" href="https://github.com/barbaratap11/qamino.app" target="_blank" rel="noopener">⬇ Descargar QAmino ↗</a>
+        </div>
+        <ol class="qa-flow">
+          <li><span>1</span><strong>Lee la HU</strong><small>Pegada o por su key de Jira</small></li>
+          <li><span>2</span><strong>Propone casos con IA</strong><small>Gemini o Claude, en un Excel «Plan de pruebas»</small></li>
+          <li><span>3</span><strong>Tú revisas</strong><small>Editas caso a caso y confirmas</small></li>
+          <li><span>4</span><strong>Publica en Xray</strong><small>Con Test Set, Test Plan y Test Execution asociados</small></li>
+        </ol>
+        <div class="qa-cols">
+          <div>
+            <h4>Lo que hace</h4>
+            <ul class="dots">
+              <li>Casos manuales o automatizados, con casos borde, Gherkin y consultas SOQL de solo lectura</li>
+              <li>Resumen del Test Set: objetivo, alcance, supuestos y cobertura</li>
+              <li>Asociación en lote de tests ya publicados</li>
+              <li>Completa asignación, componentes, sprint activo y ambiente</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Mis reglas de calidad</h4>
+            <ul class="dots">
+              <li>La HU solo se lee: nunca se edita ni cambia de estado</li>
+              <li>Nada se publica sin revisión y confirmación</li>
+              <li>Las credenciales quedan solo en el computador</li>
+              <li>El instalador se niega a empaquetar datos personales</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="tags">
+          <li>Python</li><li>Flask</li><li>GraphQL · Xray Cloud</li><li>API de Jira</li><li>Gemini + Claude</li><li>136 pruebas pytest</li><li>macOS · Windows · Linux</li>
+        </ul>
+        <p class="learn"><strong>Qué aprendí:</strong> la IA rinde de verdad cuando la rodeo de reglas claras y de pruebas; automatizar no es sacar a la QA del proceso, sino darle más tiempo para pensar.</p>
+      </div>
+    </article>
+
     <div class="projects">
       <article class="win proj">
-        <div class="win-bar"><span>proyecto_01</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-bar"><span>proyecto_02</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
         <div class="win-body">
           <span class="emoji" aria-hidden="true">🤖</span>
           <h3>EntreVista: bot de empleabilidad</h3>
@@ -579,7 +642,7 @@
         </div>
       </article>
       <article class="win proj">
-        <div class="win-bar"><span>proyecto_02</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-bar"><span>proyecto_03</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
         <div class="win-body">
           <span class="emoji" aria-hidden="true">📚</span>
           <h3>Contenido educativo BárbaraQA</h3>
@@ -589,7 +652,7 @@
         </div>
       </article>
       <article class="win proj">
-        <div class="win-bar"><span>proyecto_03</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-bar"><span>proyecto_04</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
         <div class="win-body">
           <span class="emoji" aria-hidden="true">🗂️</span>
           <h3>Estudio asistido por IA</h3>
@@ -599,7 +662,7 @@
         </div>
       </article>
       <article class="win proj">
-        <div class="win-bar"><span>proyecto_04</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
+        <div class="win-bar"><span>proyecto_05</span><span class="win-btns" aria-hidden="true"><span>×</span></span></div>
         <div class="win-body">
           <span class="emoji" aria-hidden="true">🌐</span>
           <h3>Este portafolio web</h3>
@@ -668,7 +731,7 @@
       <div class="win-bar"><span>hoja_de_ruta.exe</span><span class="win-btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
       <div class="win-body">
         <ol class="roadmap">
-          <li class="done"><span class="when">Dic 2026 ✔</span><strong>Xray Expert, logrado</strong><small>Y portafolio completo, con todos mis anexos</small></li>
+          <li class="done"><span class="when">Dic 2026 ✔</span><strong>Xray Expert y QAmino v1.1.0</strong><small>Certificación lograda y mi app publicada</small></li>
           <li><span class="when">Ene 2027</span><strong>Primer proyecto de automatización</strong><small>Selenium y Python integrado a Xray, publicado en GitHub</small></li>
           <li><span class="when">Feb 2027</span><strong>Pruebas de API en un pipeline</strong><small>Colección automatizada con integración continua</small></li>
           <li><span class="when">Mar 2027</span><strong>Dashboard de calidad</strong><small>Métricas de pruebas y bugs con analítica</small></li>
